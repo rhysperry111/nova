@@ -98,7 +98,7 @@ versions:
   # installs operator appVersion 1.29.x — >=1.26 is required for the
   # declarative major-version upgrade path. Bump in lockstep with the cluster
   # chart + operand image under stage 05.
-  cnpg_operator: "0.29.2"
+  cnpg_operator: "0.30.0"
 
   # Stage 04-backups
   # NB: these are the LIVE values (from the old terraform.auto.tfvars), which
@@ -110,11 +110,11 @@ versions:
   # Stage 05-apps
   home_assistant_os: "18.5"
   immich_chart: "0.13.4"
-  immich_image_tag: "v3.4.2"
+  immich_image_tag: "v4.0.0"
   # DB runs under CloudNativePG. The official `standard` operand image bundles
   # pgvector (the only vector extension Immich needs now we're off VectorChord),
   # so no third-party fork. Minor PG upgrades = bump this tag; CNPG rolls it.
-  immich_db_image: "ghcr.io/cloudnative-pg/postgresql:18.7-202612070809-standard-trixie"
+  immich_db_image: "ghcr.io/cloudnative-pg/postgresql:19.0-202612140810-standard-trixie"
   # cloudnative-pg/cluster chart — renders the Immich Postgres Cluster CR.
   cnpg_cluster_chart: "0.9.0"
 

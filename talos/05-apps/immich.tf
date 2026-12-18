@@ -147,7 +147,7 @@ resource "helm_release" "immich_db" {
   values = [
     yamlencode({
       type             = "postgresql"
-      version          = { postgresql = "18" }
+      version          = { postgresql = "19" }
       mode             = "standalone"
       fullnameOverride = "immich-postgres"
 
@@ -262,6 +262,15 @@ resource "helm_release" "immich" {
                 path = "/usr/src/app/upload"
               }]
             }
+            cache = {
+              type         = "persistentVolumeClaim"
+              accessMode   = "ReadWriteOnce"
+              size         = "5Gi"
+              storageClass = var.immich_library_storage_class
+              globalMounts = [{
+                path = "/cache"
+              }]
+            }
           }
 
           controllers = {
@@ -269,7 +278,9 @@ resource "helm_release" "immich" {
               strategy = "Recreate"
               containers = {
                 main = {
-                  env = local.immich_db_env
+                  env = merge(local.immich_db_env, {
+                    IMMICH_CONFIG_MACHINE_LEARNING_URLS = "{{ printf \"http://%s-machine-learning:3003\" .Release.Name }}"
+                  })
                 }
               }
             }
@@ -312,6 +323,9 @@ resource "helm_release" "immich" {
             containers = {
               main = {
                 image = { tag = var.immich_image_tag }
+                env = {
+                  IMMICH_MACHINE_LEARNING_URL = null
+                }
               }
             }
           }
@@ -322,9 +336,6 @@ resource "helm_release" "immich" {
             main = {
               containers = {
                 main = {
-                  env = {
-                    MACHINE_LEARNING_MODEL_REVISION = "v2"
-                  }
                   resources = {
                     limits = {
                       memory = "6Gi"
