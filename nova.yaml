@@ -119,7 +119,7 @@ versions:
   cnpg_cluster_chart: "0.9.0"
 
   vaultwarden_chart: "0.46.4"
-  vaultwarden_image_tag: "1.37.5"
+  vaultwarden_image_tag: "1.38.0"
   jellyfin_image: "jellyfin/jellyfin:12.4.20261026-211555"
   librespeed_tag: "6.3.2"
 
