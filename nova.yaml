@@ -70,7 +70,7 @@ r2:
 # =============================================================================
 versions:
   # Stage 01-cluster
-  talos: "v1.14.8"
+  talos: "v1.15.0"
   talos_contract: "v1.14" # Config contract the cluster was created on; not bumped on upgrades.
   kubernetes: "v1.37.4"
 
@@ -110,7 +110,7 @@ versions:
   # Stage 05-apps
   home_assistant_os: "18.5"
   immich_chart: "0.13.4"
-  immich_image_tag: "v4.0.0"
+  immich_image_tag: "v4.0.1"
   # DB runs under CloudNativePG. The official `standard` operand image bundles
   # pgvector (the only vector extension Immich needs now we're off VectorChord),
   # so no third-party fork. Minor PG upgrades = bump this tag; CNPG rolls it.
