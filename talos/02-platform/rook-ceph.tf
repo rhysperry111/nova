@@ -171,6 +171,11 @@ resource "helm_release" "rook_ceph_cluster" {
               priorKeyCount = 1
               keyType = "aes256k"
             }
+            rbdMirrorPeer = {
+              keyRotationPolicy = "KeyGeneration"
+              keyGeneration = 4
+              keyType = "aes256k"
+            }
           }
         }
       }
