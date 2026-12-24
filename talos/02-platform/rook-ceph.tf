@@ -162,13 +162,13 @@ resource "helm_release" "rook_ceph_cluster" {
           cephx = {
             daemon = {
               keyRotationPolicy = "KeyGeneration"
-              keyGeneration = 3
+              keyGeneration = 4
               keyType = "aes256k"
             }
             csi = {
               keyRotationPolicy = "KeyGeneration"
-              keyGeneration = 3
-              keepPriorKeyCountMax = 1
+              keyGeneration = 4
+              priorKeyCount = 1
               keyType = "aes256k"
             }
           }
