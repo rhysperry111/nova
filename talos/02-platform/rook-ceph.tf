@@ -160,6 +160,7 @@ resource "helm_release" "rook_ceph_cluster" {
         }
         security = {
           cephx = {
+            allowedCiphers = [ "aes256k" ]
             daemon = {
               keyRotationPolicy = "KeyGeneration"
               keyGeneration = 4
