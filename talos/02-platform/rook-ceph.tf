@@ -164,7 +164,6 @@ resource "helm_release" "rook_ceph_cluster" {
             daemon = {
               keyRotationPolicy = "KeyGeneration"
               keyGeneration = 4
-              keyType = "aes256k"
             }
             csi = {
               keyRotationPolicy = "KeyGeneration"
